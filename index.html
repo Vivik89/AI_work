@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI Prompt 智能寶庫 — 精選 AI 提示詞集合，一鍵複製即可使用">
+<meta property="og:title" content="🚀 AI Prompt 智能寶庫">
+<meta property="og:description" content="精選 AI 提示詞集合，搜尋、篩選、一鍵複製">
+<title>🚀 AI Prompt 智能寶庫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue:        #2563eb;
+  --blue-lt:     #3b82f6;
+  --blue-bg:     #eff6ff;
+  --purple:      #7c3aed;
+  --purple-lt:   #8b5cf6;
+  --purple-bg:   #f5f3ff;
+  --pink:        #db2777;
+  --pink-bg:     #fdf2f8;
+  --green:       #059669;
+  --green-bg:    #ecfdf5;
+  --amber:       #d97706;
+  --amber-bg:    #fffbeb;
+  --teal:        #0891b2;
+  --teal-bg:     #ecfeff;
+  --bg:          #f1f5fb;
+  --bg2:         #e8edf6;
+  --card:        #ffffff;
+  --text:        #0f172a;
+  --text-2:      #475569;
+  --text-3:      #94a3b8;
+  --border:      #e2e8f0;
+  --radius:      16px;
+  --shadow-sm:   0 1px 4px rgba(15,23,42,.06), 0 4px 16px rgba(15,23,42,.06);
+  --shadow-md:   0 4px 24px rgba(37,99,235,.14), 0 1px 4px rgba(15,23,42,.06);
+  --transition:  .2s cubic-bezier(.4,0,.2,1);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── BG Blobs ──────────────────────────────────────────── */
+.bg-blobs {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .35;
+  animation: blobFloat 12s ease-in-out infinite alternate;
+}
+.blob-1 { width: 520px; height: 520px; background: #a5b4fc; top: -160px; left: -140px; animation-delay: 0s; }
+.blob-2 { width: 420px; height: 420px; background: #fbcfe8; top: 40%; right: -140px; animation-delay: -4s; }
+.blob-3 { width: 360px; height: 360px; background: #6ee7b7; bottom: -100px; left: 30%; animation-delay: -8s; }
+@keyframes blobFloat {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(30px,20px) scale(1.06); }
+}
+
+/* ─── Layout wrapper ────────────────────────────────────── */
+.wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* ─── Header ────────────────────────────────────────────── */
+header {
+  text-align: center;
+  padding: 52px 24px 36px;
+  position: relative; z-index: 1;
+}
+.header-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  animation: fadeDown .5s ease both;
+}
+.pulse { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: pulse 1.8s infinite; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)} 50%{box-shadow:0 0 0 6px rgba(34,197,94,0)} }
+
+header h1 {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 50%, var(--pink) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeDown .55s .08s ease both;
+}
+.header-sub {
+  margin-top: 10px;
+  font-size: .88rem;
+  color: var(--text-2);
+  animation: fadeDown .55s .15s ease both;
+}
+.sheet-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--blue); text-decoration: none;
+  font-weight: 600; font-size: .82rem;
+  padding: 4px 0;
+  border-bottom: 1.5px dashed var(--blue-lt);
+  transition: opacity var(--transition);
+}
+.sheet-link:hover { opacity: .75; }
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Search ────────────────────────────────────────────── */
+.search-section {
+  padding: 0 24px 24px;
+  display: flex; justify-content: center;
+  animation: fadeDown .55s .22s ease both;
+}
+.search-wrap {
+  position: relative;
+  width: 100%; max-width: 580px;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 14px 22px 14px 50px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: white;
+  font-size: .95rem;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.search-wrap input:focus {
+  border-color: var(--blue-lt);
+  box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+}
+.search-wrap input::placeholder { color: var(--text-3); }
+.search-icon {
+  position: absolute; left: 18px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.05rem; pointer-events: none;
+}
+.search-clear {
+  position: absolute; right: 16px; top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg2); border: none;
+  border-radius: 50%; width: 24px; height: 24px;
+  cursor: pointer; font-size: .75rem; color: var(--text-2);
+  display: none; align-items: center; justify-content: center;
+  transition: background var(--transition);
+}
+.search-clear:hover { background: var(--border); }
+.search-clear.show { display: flex; }
+
+/* ─── Stats bar ─────────────────────────────────────────── */
+.stats-bar {
+  display: flex; justify-content: center; gap: 28px;
+  padding: 0 24px 8px;
+  animation: fadeDown .55s .28s ease both;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: .72rem; color: var(--text-3); font-weight: 500; margin-top: 1px; }
+
+/* ─── Filters ───────────────────────────────────────────── */
+.filters-section {
+  padding: 12px 24px 32px;
+  animation: fadeDown .55s .32s ease both;
+}
+.filters {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 8px;
+  max-width: 900px; margin: 0 auto;
+}
+.filter-btn {
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: white;
+  font-size: .82rem; font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--text-2);
+  transition: all var(--transition);
+  white-space: nowrap;
+  position: relative; overflow: hidden;
+}
+.filter-btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: currentColor; opacity: 0;
+  transition: opacity var(--transition);
+  border-radius: inherit;
+}
+.filter-btn:hover {
+  border-color: var(--blue-lt);
+  color: var(--blue);
+  background: var(--blue-bg);
+  transform: translateY(-1px);
+}
+.filter-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  box-shadow: 0 4px 14px rgba(37,99,235,.35);
+  transform: translateY(-1px);
+}
+.filter-btn .count {
+  display: inline-block;
+  background: rgba(255,255,255,.25);
+  border-radius: 999px;
+  padding: 0 6px;
+  font-size: .7rem;
+  margin-left: 4px;
+}
+.filter-btn:not(.active) .count {
+  background: var(--bg2);
+  color: var(--text-3);
+}
+
+/* ─── Section heading ───────────────────────────────────── */
+.section-heading {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+  font-size: 1.2rem; font-weight: 800;
+  margin-bottom: 20px; margin-top: 40px;
+  color: var(--text);
+}
+.section-heading:first-child { margin-top: 0; }
+.section-line {
+  flex: 1; height: 2px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  border-radius: 99px;
+}
+
+/* ─── Cards grid ────────────────────────────────────────── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+/* ─── Card ──────────────────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  padding: 20px 20px 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  animation: cardIn .4s ease both;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Color themes per category */
+.card[data-theme="blue"]   { border-color: #bfdbfe; } .card[data-theme="blue"]::before   { background: linear-gradient(90deg,#3b82f6,#818cf8); }
+.card[data-theme="purple"] { border-color: #ddd6fe; } .card[data-theme="purple"]::before { background: linear-gradient(90deg,#7c3aed,#a78bfa); }
+.card[data-theme="pink"]   { border-color: #fbcfe8; } .card[data-theme="pink"]::before   { background: linear-gradient(90deg,#db2777,#f472b6); }
+.card[data-theme="green"]  { border-color: #a7f3d0; } .card[data-theme="green"]::before  { background: linear-gradient(90deg,#059669,#34d399); }
+.card[data-theme="amber"]  { border-color: #fde68a; } .card[data-theme="amber"]::before  { background: linear-gradient(90deg,#d97706,#fbbf24); }
+.card[data-theme="teal"]   { border-color: #a5f3fc; } .card[data-theme="teal"]::before   { background: linear-gradient(90deg,#0891b2,#22d3ee); }
+
+.card-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .72rem; font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  width: fit-content;
+}
+.card-tag[data-theme="blue"]   { background: var(--blue-bg);   color: var(--blue); }
+.card-tag[data-theme="purple"] { background: var(--purple-bg); color: var(--purple); }
+.card-tag[data-theme="pink"]   { background: var(--pink-bg);   color: var(--pink); }
+.card-tag[data-theme="green"]  { background: var(--green-bg);  color: var(--green); }
+.card-tag[data-theme="amber"]  { background: var(--amber-bg);  color: var(--amber); }
+.card-tag[data-theme="teal"]   { background: var(--teal-bg);   color: var(--teal); }
+
+.card-title {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+  font-size: 1.08rem; font-weight: 800;
+  line-height: 1.35; color: var(--text);
+}
+.card-body {
+  font-size: .81rem; line-height: 1.7;
+  color: var(--text-2);
+  flex: 1;
+  max-height: 115px;
+  overflow: hidden;
+  position: relative;
+}
+.card-body::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: linear-gradient(transparent, white);
+}
+
+/* ─── Copy button ───────────────────────────────────────── */
+.copy-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  border: none;
+  font-size: .86rem; font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all var(--transition);
+  margin-top: 2px;
+}
+.copy-btn[data-theme="blue"]   { background: var(--blue);   color: white; }
+.copy-btn[data-theme="purple"] { background: var(--purple); color: white; }
+.copy-btn[data-theme="pink"]   { background: var(--pink);   color: white; }
+.copy-btn[data-theme="green"]  { background: var(--green);  color: white; }
+.copy-btn[data-theme="amber"]  { background: var(--amber);  color: white; }
+.copy-btn[data-theme="teal"]   { background: var(--teal);   color: white; }
+.copy-btn:hover   { opacity: .88; transform: translateY(-1px); }
+.copy-btn:active  { transform: scale(.97); }
+.copy-btn.copied  { background: #10b981 !important; }
+
+/* ─── Loading / Empty ───────────────────────────────────── */
+#status {
+  text-align: center; padding: 80px 24px;
+  color: var(--text-2); font-size: .95rem;
+}
+.spinner {
+  width: 42px; height: 42px;
+  border: 3px solid var(--border);
+  border-top-color: var(--blue-lt);
+  border-radius: 50%;
+  animation: spin .75s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+/* ─── Footer ────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 40px 24px 32px;
+  color: var(--text-3);
+  font-size: .78rem;
+  position: relative; z-index: 1;
+}
+
+/* ─── Toast ─────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a; color: white;
+  padding: 10px 22px; border-radius: 999px;
+  font-size: .85rem; font-weight: 600;
+  box-shadow: 0 8px 28px rgba(0,0,0,.2);
+  opacity: 0; transition: all .3s ease;
+  pointer-events: none; z-index: 9999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width: 640px) {
+  header { padding: 36px 16px 24px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .stats-bar { gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="bg-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-badge">
+    <span class="pulse"></span>
+    即時同步 Google Sheet
+  </div>
+  <h1>🚀 AI Prompt 智能寶庫</h1>
+  <p class="header-sub">
+    精選提示詞，搜尋即用 ·
+    <a class="sheet-link" href="https://docs.google.com/spreadsheets/d/1-ZIF_fPlIdithHHh5zOGix2D-JJ6D2xLRNBVMCRMGyU/edit?gid=1480282197#gid=1480282197" target="_blank" rel="noopener">
+      📋 開啟原始資料
+    </a>
+  </p>
+</header>
+
+<!-- Search -->
+<div class="search-section">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="搜尋標題、分類或關鍵字…" autocomplete="off" spellcheck="false">
+    <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-bar" id="statsBar" style="display:none">
+  <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-label">個 Prompt</div></div>
+  <div class="stat"><div class="stat-num" id="statCats">0</div><div class="stat-label">個分類</div></div>
+  <div class="stat"><div class="stat-num" id="statGroups">0</div><div class="stat-label">個主題群</div></div>
+</div>
+
+<!-- Filters -->
+<div class="filters-section">
+  <div class="filters" id="filterContainer">
+    <button class="filter-btn active" data-cat="全部">全部</button>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="wrap">
+  <div id="status">
+    <div class="spinner"></div>
+    正在從 Google Sheet 載入資料…
+  </div>
+  <div id="content"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>Powered by Google Sheets · 資料即時同步 · 每次開啟自動更新</p>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════════
+   Config
+════════════════════════════════════════════ */
+const SHEET_ID = '1-ZIF_fPlIdithHHh5zOGix2D-JJ6D2xLRNBVMCRMGyU';
+const GID      = '1480282197';
+const CSV_URL  = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`;
+
+/* Category → color theme mapping */
+const THEME_MAP = {
+  '內容創作':'blue', '程式應用':'teal', '程式生成':'teal',
+  '筆記精煉':'purple','書籍精煉':'purple','筆記整理':'purple',
+  '簡報表達':'pink',  '文本優化':'pink',  '生文校正':'pink',
+  '圖片生成':'amber', '心智圖法':'amber',
+  '專案企劃':'green', '資訊整理':'green',
+};
+const THEME_DEFAULT = 'blue';
+const THEMES = ['blue','purple','pink','green','amber','teal'];
+
+/* Group emoji map */
+const GROUP_EMOJI = {
+  'AI 協思':'🧠', '寫作':'✍️', '程式':'💻', '商業':'💼',
+  '生活':'🌟', '學習':'📚', '創意':'🎨', '其他':'🔮',
+};
+
+/* ════════════════════════════════════════════
+   State
+════════════════════════════════════════════ */
+let allData = [];
+let activeCat = '全部';
+let searchQ   = '';
+
+/* ════════════════════════════════════════════
+   CSV Parser (handles multiline quoted fields)
+════════════════════════════════════════════ */
+function parseCSV(text) {
+  const rows = [];
+  let cur = '', inQ = false, row = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (inQ && text[i+1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (c === ',' && !inQ) {
+      row.push(cur); cur = '';
+    } else if ((c === '\n' || c === '\r') && !inQ) {
+      if (c === '\r' && text[i+1] === '\n') i++;
+      row.push(cur); rows.push(row); row = []; cur = '';
+    } else { cur += c; }
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+/* ════════════════════════════════════════════
+   Fetch & Init
+════════════════════════════════════════════ */
+async function init() {
+  try {
+    const res = await fetch(CSV_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    const rows = parseCSV(text);
+    if (rows.length < 2) throw new Error('試算表資料為空');
+
+    const headers = rows[0].map(h => h.trim().toLowerCase());
+    console.log('📋 Headers:', headers);
+
+    /* Smart column detection */
+    const idx = (...keys) => {
+      for (const k of keys) {
+        const i = headers.findIndex(h => h.includes(k));
+        if (i !== -1) return i;
+      }
+      return -1;
+    };
+
+    const colCat    = idx('分類','category','cat','類別','tag','type');
+    const colTitle  = idx('標題','title','名稱','name','主旨');
+    const colPrompt = idx('prompt','提示詞','內容','content','描述','正文');
+    const colGroup  = idx('群組','group','section','主題','area','場景');
+
+    allData = rows.slice(1)
+      .filter(r => r.some(c => c.trim()))
+      .map(r => ({
+        group:    colGroup  >= 0 ? r[colGroup].trim()  : 'AI 協思',
+        category: colCat    >= 0 ? r[colCat].trim()    : (r[0]||'').trim() || '未分類',
+        title:    colTitle  >= 0 ? r[colTitle].trim()  : (r[1]||'').trim(),
+        prompt:   colPrompt >= 0 ? r[colPrompt].trim() : (r[2]||'').trim(),
+      }))
+      .filter(d => d.title || d.prompt);
+
+    console.log(`✅ Loaded ${allData.length} prompts`);
+    buildFilters();
+    updateStats();
+    render();
+
+    document.getElementById('statsBar').style.display = 'flex';
+  } catch (e) {
+    document.getElementById('status').innerHTML = `
+      <div class="empty-icon">⚠️</div>
+      <strong>載入失敗：${e.message}</strong><br>
+      <small style="color:var(--text-3);margin-top:8px;display:block">
+        請確認 Google Sheet 已設為「知道連結的人 → 檢視者」後重新整理
+      </small>`;
+  }
+}
+
+/* ════════════════════════════════════════════
+   Filter bar
+════════════════════════════════════════════ */
+function buildFilters() {
+  const cats = ['全部', ...new Set(allData.map(d => d.category).filter(Boolean))];
+  const counts = {};
+  allData.forEach(d => { counts[d.category] = (counts[d.category]||0)+1; });
+
+  const fc = document.getElementById('filterContainer');
+  fc.innerHTML = cats.map(c => {
+    const n = c === '全部' ? allData.length : (counts[c]||0);
+    return `<button class="filter-btn${c==='全部'?' active':''}" data-cat="${c}">
+      ${c}<span class="count">${n}</span>
+    </button>`;
+  }).join('');
+
+  fc.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat;
+      fc.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+  });
+}
+
+/* ════════════════════════════════════════════
+   Stats
+════════════════════════════════════════════ */
+function updateStats() {
+  document.getElementById('statTotal').textContent  = allData.length;
+  document.getElementById('statCats').textContent   = new Set(allData.map(d=>d.category)).size;
+  document.getElementById('statGroups').textContent = new Set(allData.map(d=>d.group)).size;
+}
+
+/* ════════════════════════════════════════════
+   Render
+════════════════════════════════════════════ */
+function render() {
+  const q = searchQ.toLowerCase();
+  const filtered = allData.filter(d => {
+    const matchCat = activeCat === '全部' || d.category === activeCat;
+    const matchQ   = !q ||
+      d.title.toLowerCase().includes(q) ||
+      d.prompt.toLowerCase().includes(q) ||
+      d.category.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  const status  = document.getElementById('status');
+  const content = document.getElementById('content');
+
+  if (filtered.length === 0) {
+    status.innerHTML = `<div class="empty-icon">🔍</div>找不到「${searchQ || activeCat}」的 Prompt`;
+    status.style.display = 'block';
+    content.innerHTML = '';
+    return;
+  }
+  status.style.display = 'none';
+
+  /* Group */
+  const groups = {};
+  filtered.forEach(d => {
+    const g = d.group || 'AI 協思';
+    if (!groups[g]) groups[g] = [];
+    groups[g].push(d);
+  });
+
+  /* Theme cycling per category */
+  const catTheme = {};
+  let ti = 0;
+  [...new Set(allData.map(d=>d.category))].forEach(c => {
+    catTheme[c] = THEME_MAP[c] || THEMES[ti++ % THEMES.length];
+  });
+
+  content.innerHTML = Object.entries(groups).map(([group, items]) => {
+    const emoji = GROUP_EMOJI[group] || '✨';
+    const cards = items.map((d, i) => {
+      const theme = catTheme[d.category] || THEME_DEFAULT;
+      const safePrompt = d.prompt.replace(/"/g, '&quot;').replace(/\n/g,'&#10;');
+      return `
+        <div class="card" data-theme="${theme}" style="animation-delay:${i*0.05}s">
+          <span class="card-tag" data-theme="${theme}">${escHTML(d.category)}</span>
+          <div class="card-title">${escHTML(d.title)}</div>
+          <div class="card-body">${escHTML(d.prompt).replace(/\n/g,'<br>')}</div>
+          <button class="copy-btn" data-theme="${theme}" data-prompt="${safePrompt}">
+            📋 複製 Prompt
+          </button>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="section-group">
+        <div class="section-heading">
+          <span>${emoji} ${escHTML(group)}</span>
+          <div class="section-line"></div>
+          <span style="font-size:.8rem;color:var(--text-3);font-weight:500">${items.length} 個</span>
+        </div>
+        <div class="cards-grid">${cards}</div>
+      </div>`;
+  }).join('');
+
+  /* Copy listeners */
+  content.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.prompt.replace(/&#10;/g,'\n').replace(/&quot;/g,'"');
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✅ 已複製！';
+        btn.classList.add('copied');
+        showToast('✅ Prompt 已複製到剪貼簿');
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.classList.remove('copied');
+        }, 2000);
+      } catch {
+        showToast('❌ 複製失敗，請手動選取');
+      }
+    });
+  });
+}
+
+/* ════════════════════════════════════════════
+   Helpers
+════════════════════════════════════════════ */
+function escHTML(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ════════════════════════════════════════════
+   Search
+════════════════════════════════════════════ */
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+
+let debounceTimer;
+searchInput.addEventListener('input', e => {
+  searchQ = e.target.value;
+  searchClear.classList.toggle('show', searchQ.length > 0);
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(render, 180);
+});
+
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQ = '';
+  searchClear.classList.remove('show');
+  searchInput.focus();
+  render();
+});
+
+/* ════════════════════════════════════════════
+   Boot
+════════════════════════════════════════════ */
+init();
+</script>
+</body>
+</html>
