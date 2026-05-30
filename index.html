@@ -3,53 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AI Prompt 智能寶庫 — 精選 AI 提示詞集合，一鍵複製即可使用">
-<meta property="og:title" content="🚀 AI Prompt 智能寶庫">
-<meta property="og:description" content="精選 AI 提示詞集合，搜尋、篩選、一鍵複製">
-<title>🚀 AI Prompt 智能寶庫</title>
+<meta name="description" content="AI Prompt 智能寶庫 — 中國玉器美學精選提示詞集合，一鍵複製">
+<meta property="og:title" content="🍵 AI Prompt 智能寶庫">
+<meta property="og:description" content="溫潤米白、墨綠金色調。精選 AI 提示詞集合，搜尋、篩選、一鍵複製">
+<title>🍵 AI Prompt 智能寶庫</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&family=Noto+Serif+TC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* ─── Reset & Base ─────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ─── 逐玉美學變數 ─────────────────────────────────────── */
 :root {
-  --blue:        #2563eb;
-  --blue-lt:     #3b82f6;
-  --blue-bg:     #eff6ff;
-  --purple:      #7c3aed;
-  --purple-lt:   #8b5cf6;
-  --purple-bg:   #f5f3ff;
-  --pink:        #db2777;
-  --pink-bg:     #fdf2f8;
-  --green:       #059669;
-  --green-bg:    #ecfdf5;
-  --amber:       #d97706;
-  --amber-bg:    #fffbeb;
-  --teal:        #0891b2;
-  --teal-bg:     #ecfeff;
-  --bg:          #f1f5fb;
-  --bg2:         #e8edf6;
-  --card:        #ffffff;
-  --text:        #0f172a;
-  --text-2:      #475569;
-  --text-3:      #94a3b8;
-  --border:      #e2e8f0;
-  --radius:      16px;
-  --shadow-sm:   0 1px 4px rgba(15,23,42,.06), 0 4px 16px rgba(15,23,42,.06);
-  --shadow-md:   0 4px 24px rgba(37,99,235,.14), 0 1px 4px rgba(15,23,42,.06);
-  --transition:  .2s cubic-bezier(.4,0,.2,1);
-}
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Noto Sans TC', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
+  --bg-rice:         #faf8f2; /* 溫潤米白（宣紙色） */
+  --bg-rice-dark:    #f3efdf; /* 稍深米白，用於按鈕、框線等 */
+  --ink-green:       #153229; /* 深邃墨綠（青玉色） */
+  --ink-green-light: #2b574a; /* 淺墨綠 */
+  --jade-green:      #47816e; /* 溫潤玉色 */
+  --jade-bg:         #f0f5f2; /* 碧玉粉底 */
+  --gold:            #b89047; /* 典雅古金 */
+  --gold-light:      #ebd3a2; /* 柔和金光 */
+  --gold-bg:         #fbf7ed; /* 黃金暖底 */
+  --text-dark:       #212b27; /* 墨色文字 */
+  --text-muted:      #5c6861; /* 黛綠灰色 */
+  --text-light:      #a2ad9f; /* 煙雨灰 */
+  --border-color:    #e5dfcc; /* 古紙邊框 */
+  
+  --font-calligraphy: 'Zhi Mang Xing', 'KaiTi', 'DFKai-SB', serif;
+  --font-serif:       'Noto Serif TC', serif;
+  --font-sans:        'Noto Serif TC', system-ui, sans-serif;
+  
+  --radius-sm:        8px;
+  --radius-md:        16px;
+  --radius-lg:        24px;
+  
+  --shadow-jade:      0 8px 30px rgba(21, 50, 41, 0.04), 0 1px 4px rgba(21, 50, 41, 0.02);
+  --shadow-jade-hover:0 16px 40px rgba(21, 50, 41, 0.08), 0 2px 12px rgba(184, 144, 71, 0.12);
+  --transition:       .3s cubic-bezier(.25,.8,.25,1);
 }
 
-/* ─── BG Blobs ──────────────────────────────────────────── */
+/* ─── 重置與基礎樣式 ────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-rice);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── 雲霧與流金背景 ─────────────────────────────────────── */
 .bg-blobs {
   position: fixed; inset: 0;
   pointer-events: none; z-index: 0;
@@ -58,349 +61,402 @@ body {
 .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: .35;
-  animation: blobFloat 12s ease-in-out infinite alternate;
+  filter: blur(120px);
+  opacity: .3;
+  animation: cloudFloat 20s ease-in-out infinite alternate;
 }
-.blob-1 { width: 520px; height: 520px; background: #a5b4fc; top: -160px; left: -140px; animation-delay: 0s; }
-.blob-2 { width: 420px; height: 420px; background: #fbcfe8; top: 40%; right: -140px; animation-delay: -4s; }
-.blob-3 { width: 360px; height: 360px; background: #6ee7b7; bottom: -100px; left: 30%; animation-delay: -8s; }
-@keyframes blobFloat {
-  from { transform: translate(0,0) scale(1); }
-  to   { transform: translate(30px,20px) scale(1.06); }
+/* 墨綠玉霞 */
+.blob-1 { width: 600px; height: 600px; background: var(--jade-bg); top: -200px; left: -100px; animation-delay: 0s; }
+/* 古金祥雲 */
+.blob-2 { width: 500px; height: 500px; background: var(--gold-light); top: 35%; right: -150px; animation-delay: -5s; }
+/* 煙雨暮霧 */
+.blob-3 { width: 450px; height: 450px; background: #e0ece6; bottom: -150px; left: 25%; animation-delay: -10s; }
+
+@keyframes cloudFloat {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { transform: translate(40px, 30px) scale(1.1) rotate(10deg); }
 }
 
-/* ─── Layout wrapper ────────────────────────────────────── */
+/* ─── 傳統古風底紋框線 ──────────────────────────────────── */
 .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
-/* ─── Header ────────────────────────────────────────────── */
+/* ─── 古典頂部設計 ─────────────────────────────────────── */
 header {
   text-align: center;
-  padding: 52px 24px 36px;
+  padding: 64px 24px 40px;
   position: relative; z-index: 1;
 }
 .header-badge {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 8px;
   background: white;
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border-color);
   border-radius: 999px;
-  padding: 5px 14px;
-  font-size: .78rem;
-  font-weight: 700;
-  color: var(--blue);
-  margin-bottom: 18px;
-  box-shadow: var(--shadow-sm);
-  animation: fadeDown .5s ease both;
+  padding: 6px 16px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink-green);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-jade);
+  font-family: var(--font-serif);
+  letter-spacing: 1px;
 }
-.pulse { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: pulse 1.8s infinite; }
-@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)} 50%{box-shadow:0 0 0 6px rgba(34,197,94,0)} }
+.pulse-jade {
+  width: 8px; height: 8px;
+  background: var(--jade-green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(71, 129, 110, 0.4);
+  animation: pulseJade 2s infinite;
+}
+@keyframes pulseJade {
+  0% { box-shadow: 0 0 0 0 rgba(71, 129, 110, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(71, 129, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(71, 129, 110, 0); }
+}
 
 header h1 {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -1px;
-  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 50%, var(--pink) 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: fadeDown .55s .08s ease both;
+  font-family: var(--font-calligraphy);
+  font-size: clamp(3rem, 7vw, 4.8rem);
+  font-weight: normal;
+  line-height: 1.1;
+  color: var(--ink-green);
+  letter-spacing: 4px;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+/* 金絲線框綴飾 */
+header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 15%; right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 .header-sub {
-  margin-top: 10px;
-  font-size: .88rem;
-  color: var(--text-2);
-  animation: fadeDown .55s .15s ease both;
+  margin-top: 16px;
+  font-size: .95rem;
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  letter-spacing: 2px;
 }
 .sheet-link {
-  display: inline-flex; align-items: center; gap: 5px;
-  color: var(--blue); text-decoration: none;
-  font-weight: 600; font-size: .82rem;
-  padding: 4px 0;
-  border-bottom: 1.5px dashed var(--blue-lt);
-  transition: opacity var(--transition);
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--gold); text-decoration: none;
+  font-weight: 700;
+  transition: color var(--transition);
+  border-bottom: 1px dashed var(--gold);
+  padding-bottom: 1px;
 }
-.sheet-link:hover { opacity: .75; }
-
-@keyframes fadeDown {
-  from { opacity: 0; transform: translateY(-14px); }
-  to   { opacity: 1; transform: translateY(0); }
+.sheet-link:hover {
+  color: var(--ink-green);
+  border-bottom-color: var(--ink-green);
 }
 
-/* ─── Search ────────────────────────────────────────────── */
+/* ─── 墨韻搜尋欄 ───────────────────────────────────────── */
 .search-section {
-  padding: 0 24px 24px;
+  padding: 0 24px 32px;
   display: flex; justify-content: center;
-  animation: fadeDown .55s .22s ease both;
 }
 .search-wrap {
   position: relative;
-  width: 100%; max-width: 580px;
+  width: 100%; max-width: 600px;
 }
 .search-wrap input {
   width: 100%;
-  padding: 14px 22px 14px 50px;
-  border-radius: 999px;
-  border: 2px solid var(--border);
+  padding: 16px 24px 16px 56px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-color);
   background: white;
   font-size: .95rem;
-  font-family: inherit;
-  color: var(--text);
+  font-family: var(--font-serif);
+  color: var(--text-dark);
   outline: none;
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-jade);
+  transition: all var(--transition);
 }
 .search-wrap input:focus {
-  border-color: var(--blue-lt);
-  box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+  border-color: var(--ink-green);
+  box-shadow: 0 0 0 4px rgba(21, 50, 41, 0.08);
 }
-.search-wrap input::placeholder { color: var(--text-3); }
+.search-wrap input::placeholder { color: var(--text-light); }
 .search-icon {
-  position: absolute; left: 18px; top: 50%;
+  position: absolute; left: 22px; top: 50%;
   transform: translateY(-50%);
-  font-size: 1.05rem; pointer-events: none;
+  font-size: 1.1rem; pointer-events: none;
+  opacity: .7;
 }
 .search-clear {
-  position: absolute; right: 16px; top: 50%;
+  position: absolute; right: 20px; top: 50%;
   transform: translateY(-50%);
-  background: var(--bg2); border: none;
-  border-radius: 50%; width: 24px; height: 24px;
-  cursor: pointer; font-size: .75rem; color: var(--text-2);
+  background: var(--bg-rice-dark); border: none;
+  border-radius: 50%; width: 26px; height: 26px;
+  cursor: pointer; font-size: .75rem; color: var(--text-muted);
   display: none; align-items: center; justify-content: center;
   transition: background var(--transition);
 }
-.search-clear:hover { background: var(--border); }
+.search-clear:hover { background: var(--border-color); color: var(--ink-green); }
 .search-clear.show { display: flex; }
 
-/* ─── Stats bar ─────────────────────────────────────────── */
+/* ─── 玉璽數據列 ───────────────────────────────────────── */
 .stats-bar {
-  display: flex; justify-content: center; gap: 28px;
-  padding: 0 24px 8px;
-  animation: fadeDown .55s .28s ease both;
+  display: flex; justify-content: center; gap: 48px;
+  padding: 0 24px 16px;
 }
-.stat { text-align: center; }
+.stat { text-align: center; position: relative; }
+.stat:not(:last-child)::after {
+  content: '·';
+  position: absolute; right: -24px; top: 30%;
+  color: var(--border-color); font-size: 1.5rem;
+}
 .stat-num {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.5rem; font-weight: 800;
-  background: linear-gradient(135deg, var(--blue), var(--purple));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-family: var(--font-calligraphy);
+  font-size: 2rem; font-weight: normal;
+  color: var(--gold);
 }
-.stat-label { font-size: .72rem; color: var(--text-3); font-weight: 500; margin-top: 1px; }
+.stat-label { font-size: .75rem; color: var(--text-muted); font-weight: 600; margin-top: 1px; font-family: var(--font-serif); }
 
-/* ─── Filters ───────────────────────────────────────────── */
+/* ─── 碧玉篩選按鈕 ─────────────────────────────────────── */
 .filters-section {
-  padding: 12px 24px 32px;
-  animation: fadeDown .55s .32s ease both;
+  padding: 12px 24px 36px;
 }
 .filters {
   display: flex; flex-wrap: wrap;
-  justify-content: center; gap: 8px;
-  max-width: 900px; margin: 0 auto;
+  justify-content: center; gap: 10px;
+  max-width: 950px; margin: 0 auto;
 }
 .filter-btn {
-  padding: 7px 18px;
+  padding: 8px 20px;
   border-radius: 999px;
-  border: 2px solid var(--border);
+  border: 1px solid var(--border-color);
   background: white;
-  font-size: .82rem; font-weight: 600;
-  font-family: inherit;
+  font-size: .85rem; font-weight: 600;
+  font-family: var(--font-serif);
   cursor: pointer;
-  color: var(--text-2);
+  color: var(--text-muted);
   transition: all var(--transition);
   white-space: nowrap;
-  position: relative; overflow: hidden;
-}
-.filter-btn::after {
-  content: ''; position: absolute; inset: 0;
-  background: currentColor; opacity: 0;
-  transition: opacity var(--transition);
-  border-radius: inherit;
+  box-shadow: var(--shadow-jade);
 }
 .filter-btn:hover {
-  border-color: var(--blue-lt);
-  color: var(--blue);
-  background: var(--blue-bg);
+  border-color: var(--ink-green);
+  color: var(--ink-green);
+  background: var(--jade-bg);
   transform: translateY(-1px);
 }
 .filter-btn.active {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: white;
-  box-shadow: 0 4px 14px rgba(37,99,235,.35);
+  background: var(--ink-green);
+  border-color: var(--ink-green);
+  color: var(--bg-rice);
+  box-shadow: 0 6px 16px rgba(21, 50, 41, 0.25);
   transform: translateY(-1px);
 }
 .filter-btn .count {
   display: inline-block;
-  background: rgba(255,255,255,.25);
+  background: rgba(255,255,255,.2);
   border-radius: 999px;
-  padding: 0 6px;
+  padding: 0 8px;
   font-size: .7rem;
-  margin-left: 4px;
+  margin-left: 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 .filter-btn:not(.active) .count {
-  background: var(--bg2);
-  color: var(--text-3);
+  background: var(--bg-rice-dark);
+  color: var(--text-muted);
 }
 
-/* ─── Section heading ───────────────────────────────────── */
+/* ─── 古籍章節分界線 ───────────────────────────────────── */
 .section-heading {
-  display: flex; align-items: center; gap: 10px;
-  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-  font-size: 1.2rem; font-weight: 800;
-  margin-bottom: 20px; margin-top: 40px;
-  color: var(--text);
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem; font-weight: 700;
+  margin-bottom: 24px; margin-top: 48px;
+  color: var(--ink-green);
+  letter-spacing: 1px;
 }
 .section-heading:first-child { margin-top: 0; }
 .section-line {
-  flex: 1; height: 2px;
-  background: linear-gradient(90deg, var(--border), transparent);
-  border-radius: 99px;
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border-color), transparent);
+}
+.section-heading svg {
+  color: var(--gold);
 }
 
-/* ─── Cards grid ────────────────────────────────────────── */
+/* ─── 宣紙古風卡片 ─────────────────────────────────────── */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
 }
-
-/* ─── Card ──────────────────────────────────────────────── */
 .card {
-  background: white;
-  border-radius: var(--radius);
-  border: 2px solid transparent;
-  padding: 20px 20px 16px;
-  display: flex; flex-direction: column; gap: 12px;
-  box-shadow: var(--shadow-sm);
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: var(--shadow-jade);
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-  animation: cardIn .4s ease both;
+  animation: cardIn .5s cubic-bezier(.16,1,.3,1) both;
   position: relative; overflow: hidden;
 }
+/* 卡片左側仿古書「金線裝訂」效果 */
 .card::before {
   content: '';
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 4px;
-  border-radius: var(--radius) var(--radius) 0 0;
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--gold), var(--gold-light));
+  opacity: .7;
 }
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-jade-hover);
+  border-color: var(--gold-light);
 }
+
 @keyframes cardIn {
-  from { opacity: 0; transform: translateY(20px) scale(.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Color themes per category */
-.card[data-theme="blue"]   { border-color: #bfdbfe; } .card[data-theme="blue"]::before   { background: linear-gradient(90deg,#3b82f6,#818cf8); }
-.card[data-theme="purple"] { border-color: #ddd6fe; } .card[data-theme="purple"]::before { background: linear-gradient(90deg,#7c3aed,#a78bfa); }
-.card[data-theme="pink"]   { border-color: #fbcfe8; } .card[data-theme="pink"]::before   { background: linear-gradient(90deg,#db2777,#f472b6); }
-.card[data-theme="green"]  { border-color: #a7f3d0; } .card[data-theme="green"]::before  { background: linear-gradient(90deg,#059669,#34d399); }
-.card[data-theme="amber"]  { border-color: #fde68a; } .card[data-theme="amber"]::before  { background: linear-gradient(90deg,#d97706,#fbbf24); }
-.card[data-theme="teal"]   { border-color: #a5f3fc; } .card[data-theme="teal"]::before   { background: linear-gradient(90deg,#0891b2,#22d3ee); }
+/* ─── SVG 小人物背景 ───────────────────────────────────── */
+.card-figure-bg {
+  position: absolute;
+  right: 12px; top: 12px;
+  width: 80px; height: 80px;
+  pointer-events: none;
+  opacity: 0.12;
+  transition: opacity var(--transition), transform var(--transition);
+  color: var(--ink-green);
+}
+.card:hover .card-figure-bg {
+  opacity: 0.22;
+  transform: scale(1.1) rotate(-3deg);
+}
 
+/* ─── 卡片內標籤與文字 ─────────────────────────────────── */
 .card-tag {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: .72rem; font-weight: 700;
-  padding: 4px 11px;
+  font-size: .75rem; font-weight: 700;
+  padding: 4px 12px;
   border-radius: 999px;
   width: fit-content;
+  font-family: var(--font-serif);
+  border: 1px solid transparent;
 }
-.card-tag[data-theme="blue"]   { background: var(--blue-bg);   color: var(--blue); }
-.card-tag[data-theme="purple"] { background: var(--purple-bg); color: var(--purple); }
-.card-tag[data-theme="pink"]   { background: var(--pink-bg);   color: var(--pink); }
-.card-tag[data-theme="green"]  { background: var(--green-bg);  color: var(--green); }
-.card-tag[data-theme="amber"]  { background: var(--amber-bg);  color: var(--amber); }
-.card-tag[data-theme="teal"]   { background: var(--teal-bg);   color: var(--teal); }
+/* 預配的主題色彩方案（以玉石意象調整） */
+.card-tag[data-theme="blue"]   { background: var(--jade-bg); color: var(--ink-green-light); border-color: #d1dfda; }
+.card-tag[data-theme="teal"]   { background: #eef8f8; color: #166461; border-color: #d0ebeb; }
+.card-tag[data-theme="purple"] { background: #f5f2f9; color: #53327d; border-color: #e5dff1; }
+.card-tag[data-theme="pink"]   { background: #faf0f3; color: #a43156; border-color: #f5dae3; }
+.card-tag[data-theme="amber"]  { background: var(--gold-bg); color: #7f5c22; border-color: #ebdcb9; }
+.card-tag[data-theme="green"]  { background: #f0f7f3; color: #216146; border-color: #d0e7da; }
 
 .card-title {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-  font-size: 1.08rem; font-weight: 800;
-  line-height: 1.35; color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.15rem; font-weight: 800;
+  line-height: 1.4; color: var(--text-dark);
+  padding-right: 48px; /* 避開右上角人物圖標 */
+  letter-spacing: 0.5px;
 }
 .card-body {
-  font-size: .81rem; line-height: 1.7;
-  color: var(--text-2);
+  font-size: .85rem; line-height: 1.75;
+  color: var(--text-muted);
   flex: 1;
-  max-height: 115px;
+  max-height: 120px;
   overflow: hidden;
   position: relative;
+  font-family: var(--font-serif);
 }
+/* 漸暗截斷效果 */
 .card-body::after {
   content: '';
   position: absolute; bottom: 0; left: 0; right: 0;
-  height: 40px;
+  height: 44px;
   background: linear-gradient(transparent, white);
 }
 
-/* ─── Copy button ───────────────────────────────────────── */
+/* ─── 複製印章按鈕 ─────────────────────────────────────── */
 .copy-btn {
   width: 100%;
-  padding: 11px;
-  border-radius: 10px;
-  border: none;
-  font-size: .86rem; font-weight: 700;
-  font-family: inherit;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  font-size: .88rem; font-weight: 700;
+  font-family: var(--font-serif);
   cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
   transition: all var(--transition);
-  margin-top: 2px;
+  margin-top: 4px;
+  background: var(--bg-rice-dark);
+  color: var(--ink-green);
+  letter-spacing: 1px;
 }
-.copy-btn[data-theme="blue"]   { background: var(--blue);   color: white; }
-.copy-btn[data-theme="purple"] { background: var(--purple); color: white; }
-.copy-btn[data-theme="pink"]   { background: var(--pink);   color: white; }
-.copy-btn[data-theme="green"]  { background: var(--green);  color: white; }
-.copy-btn[data-theme="amber"]  { background: var(--amber);  color: white; }
-.copy-btn[data-theme="teal"]   { background: var(--teal);   color: white; }
-.copy-btn:hover   { opacity: .88; transform: translateY(-1px); }
-.copy-btn:active  { transform: scale(.97); }
-.copy-btn.copied  { background: #10b981 !important; }
+.copy-btn:hover {
+  background: var(--ink-green);
+  color: var(--bg-rice);
+  border-color: var(--ink-green);
+}
+.copy-btn:active {
+  transform: scale(.98);
+}
+/* 已複製仿「硃砂印章」紅 */
+.copy-btn.copied {
+  background: #a32e2e !important;
+  color: white !important;
+  border-color: #a32e2e !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
 
-/* ─── Loading / Empty ───────────────────────────────────── */
+/* ─── 提示與空狀態 ─────────────────────────────────────── */
 #status {
-  text-align: center; padding: 80px 24px;
-  color: var(--text-2); font-size: .95rem;
+  text-align: center; padding: 90px 24px;
+  color: var(--text-muted); font-size: .95rem;
+  font-family: var(--font-serif);
 }
 .spinner {
-  width: 42px; height: 42px;
-  border: 3px solid var(--border);
-  border-top-color: var(--blue-lt);
+  width: 46px; height: 46px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--gold);
   border-radius: 50%;
-  animation: spin .75s linear infinite;
-  margin: 0 auto 16px;
+  animation: spin 1s cubic-bezier(.5,0,.5,1) infinite;
+  margin: 0 auto 24px;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.empty-icon { font-size: 3rem; margin-bottom: 16px; opacity: .7; }
 
-/* ─── Footer ────────────────────────────────────────────── */
+/* ─── 頁尾 ────────────────────────────────────────────── */
 footer {
   text-align: center;
-  padding: 40px 24px 32px;
-  color: var(--text-3);
-  font-size: .78rem;
+  padding: 56px 24px 40px;
+  color: var(--text-light);
+  font-size: .8rem;
   position: relative; z-index: 1;
+  font-family: var(--font-serif);
+  letter-spacing: 1px;
 }
 
-/* ─── Toast ─────────────────────────────────────────────── */
+/* ─── 古印玉匣提示（Toast） ────────────────────────────── */
 .toast {
-  position: fixed; bottom: 28px; left: 50%;
+  position: fixed; bottom: 36px; left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: #0f172a; color: white;
-  padding: 10px 22px; border-radius: 999px;
-  font-size: .85rem; font-weight: 600;
-  box-shadow: 0 8px 28px rgba(0,0,0,.2);
-  opacity: 0; transition: all .3s ease;
+  background: var(--ink-green); color: var(--bg-rice);
+  border: 1px solid var(--gold);
+  padding: 12px 28px; border-radius: 999px;
+  font-size: .88rem; font-weight: 600;
+  font-family: var(--font-serif);
+  box-shadow: 0 10px 30px rgba(21, 50, 41, 0.3);
+  opacity: 0; transition: all .4s cubic-bezier(.175, .885, .32, 1.275);
   pointer-events: none; z-index: 9999;
-  white-space: nowrap;
+  letter-spacing: 1px;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ─── Responsive ────────────────────────────────────────── */
+/* ─── 行動裝置優化 ──────────────────────────────────────── */
 @media (max-width: 640px) {
-  header { padding: 36px 16px 24px; }
+  header { padding: 48px 16px 28px; }
   .cards-grid { grid-template-columns: 1fr; }
-  .stats-bar { gap: 16px; }
+  .stats-bar { gap: 16px; flex-wrap: wrap; }
+  .stat:not(:last-child)::after { display: none; }
 }
 </style>
 </head>
@@ -416,14 +472,14 @@ footer {
 <!-- Header -->
 <header>
   <div class="header-badge">
-    <span class="pulse"></span>
-    即時同步 Google Sheet
+    <span class="pulse-jade"></span>
+    即時同步 Google Sheet 資料
   </div>
-  <h1>🚀 AI Prompt 智能寶庫</h1>
+  <h1 style="font-size: clamp(2rem, 5.5vw, 3.6rem); letter-spacing: 2px;">AI Prompt 智能寶庫</h1>
   <p class="header-sub">
-    精選提示詞，搜尋即用 ·
+    精妙提示詞搜尋即拷 · 
     <a class="sheet-link" href="https://docs.google.com/spreadsheets/d/1-ZIF_fPlIdithHHh5zOGix2D-JJ6D2xLRNBVMCRMGyU/edit?gid=1480282197#gid=1480282197" target="_blank" rel="noopener">
-      📋 開啟原始資料
+      📋 原始卷宗
     </a>
   </p>
 </header>
@@ -432,16 +488,16 @@ footer {
 <div class="search-section">
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="搜尋標題、分類或關鍵字…" autocomplete="off" spellcheck="false">
-    <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+    <input type="text" id="searchInput" placeholder="探尋標題、秘笈分類或關鍵字…" autocomplete="off" spellcheck="false">
+    <button class="search-clear" id="searchClear" aria-label="洗滌搜尋">✕</button>
   </div>
 </div>
 
 <!-- Stats -->
 <div class="stats-bar" id="statsBar" style="display:none">
-  <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-label">個 Prompt</div></div>
-  <div class="stat"><div class="stat-num" id="statCats">0</div><div class="stat-label">個分類</div></div>
-  <div class="stat"><div class="stat-num" id="statGroups">0</div><div class="stat-label">個主題群</div></div>
+  <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-label">卷提示詞</div></div>
+  <div class="stat"><div class="stat-num" id="statCats">0</div><div class="stat-label">門分類</div></div>
+  <div class="stat"><div class="stat-num" id="statGroups">0</div><div class="stat-label">大主题</div></div>
 </div>
 
 <!-- Filters -->
@@ -455,14 +511,14 @@ footer {
 <div class="wrap">
   <div id="status">
     <div class="spinner"></div>
-    正在從 Google Sheet 載入資料…
+    正在叩開 Google Sheet，請稍待…
   </div>
   <div id="content"></div>
 </div>
 
 <!-- Footer -->
 <footer>
-  <p>Powered by Google Sheets · 資料即時同步 · 每次開啟自動更新</p>
+  <p>天工琢玉 · 數據即時流轉 · 每次開啟自動研磨</p>
 </footer>
 
 <!-- Toast -->
@@ -476,7 +532,7 @@ const SHEET_ID = '1-ZIF_fPlIdithHHh5zOGix2D-JJ6D2xLRNBVMCRMGyU';
 const GID      = '1480282197';
 const CSV_URL  = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`;
 
-/* Category → color theme mapping */
+/* Category → color theme mapping (玉石感主題配色) */
 const THEME_MAP = {
   '內容創作':'blue', '程式應用':'teal', '程式生成':'teal',
   '筆記精煉':'purple','書籍精煉':'purple','筆記整理':'purple',
@@ -487,11 +543,83 @@ const THEME_MAP = {
 const THEME_DEFAULT = 'blue';
 const THEMES = ['blue','purple','pink','green','amber','teal'];
 
-/* Group emoji map */
+/* Group heading indicators */
 const GROUP_EMOJI = {
   'AI 協思':'🧠', '寫作':'✍️', '程式':'💻', '商業':'💼',
   '生活':'🌟', '學習':'📚', '創意':'🎨', '其他':'🔮',
 };
+
+/* ════════════════════════════════════════════
+   SVG 「逐玉美學」古典人物庫
+════════════════════════════════════════════ */
+const FIGURES_SVG = {
+  // 1. 吟詩仙人 (寫作、創作)
+  poet: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 25c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7zM25 80c0-10 8-18 18-18h14c10 0 18 8 18 18" />
+    <path d="M35 55c5 5 10 5 15 0" />
+    <path d="M57 32l18-12M68 15h12v12M25 45c2-4 6-4 8 0M75 75s3 3 5 0M45 42h10M40 48h20" stroke-width="1.5"/>
+  </svg>`,
+  
+  // 2. 打坐禪修 (筆記、精煉)
+  zen: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="50" r="32" stroke-dasharray="4 4" stroke-width="1.2" />
+    <path d="M50 30c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5zM30 75c0-8 6-15 15-16h10c9 0 15 7 15 16" />
+    <path d="M38 75c0-4 4-8 12-8s12 4 12 8" />
+    <path d="M50 15v5M50 80v5M15 50h5M80 50h5" stroke-width="1.5" />
+  </svg>`,
+
+  // 3. 松下觀星 (簡報、企劃)
+  sage: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 35c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5zM35 80c0-12 5-20 15-20h0c10 0 15 8 15 20M42 60c-15-5-20-15-20-15" />
+    <circle cx="22" cy="45" r="2" fill="currentColor"/>
+    <circle cx="75" cy="25" r="3" fill="currentColor" stroke="none" />
+    <circle cx="85" cy="40" r="1.5" fill="currentColor" stroke="none" />
+    <circle cx="65" cy="15" r="2" fill="currentColor" stroke="none" />
+    <path d="M60 65c-5 0-10 3-10 8" stroke-width="1.5" />
+  </svg>`,
+
+  // 4. 揮毫畫師 (創意、圖片)
+  painter: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 28c-3 0-6 2-6 5s3 5 6 5 6-2 6-5-3-5-6-5zM25 78c0-8 7-14 15-14h10c8 0 15 6 15 14" />
+    <path d="M62 48l15-18M72 25c2 2 4 6 1 9l-11 11" stroke-width="1.5"/>
+    <path d="M20 35c10 0 15-10 25-10s20 10 30 10" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <path d="M22 68c8-4 12-1 18 2" stroke-width="1.5" />
+  </svg>`,
+
+  // 5. 品茗隱士 (資訊整理)
+  tea: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 30c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5zM32 75c0-10 8-15 18-15s18 5 18 15M25 75h50M62 70h8" />
+    <path d="M66 65c2 0 4-2 4-4v-2c0-2-2-4-4-4h-4v10h4z" stroke-width="1.5" />
+    <path d="M46 72c0-2 4-2 4 0s-4 2-4 0z" />
+    <path d="M50 48c0 3-2 3-2 0s2-3 2 0z" stroke-width="1.2" />
+  </svg>`,
+
+  // 6. 山水行者 (代碼、工具、其他)
+  traveler: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 26c-3 0-6 2-6 5s3 5 6 5 6-2 6-5-3-5-6-5zM28 76c0-10 8-16 17-16h6c9 0 17 6 17 16" />
+    <path d="M63 45l-5 31M35 40l28 36" stroke-width="1.8"/>
+    <path d="M20 76c10-3 15-3 25 0s15 3 25 0" stroke-width="1.5"/>
+    <path d="M78 35l4-8M86 31l-8 4" stroke-width="1.5" />
+  </svg>`
+};
+
+/* 根據分類動態分配古典 SVG 小人物 */
+function getFigureByCat(category) {
+  const cat = category || '';
+  if (cat.includes('創作') || cat.includes('寫作') || cat.includes('文')) {
+    return FIGURES_SVG.poet;
+  } else if (cat.includes('精煉') || cat.includes('整理') || cat.includes('筆記')) {
+    return FIGURES_SVG.zen;
+  } else if (cat.includes('企劃') || cat.includes('簡報') || cat.includes('表達')) {
+    return FIGURES_SVG.sage;
+  } else if (cat.includes('圖片') || cat.includes('創意') || cat.includes('美術')) {
+    return FIGURES_SVG.painter;
+  } else if (cat.includes('資訊') || cat.includes('學習') || cat.includes('書籍')) {
+    return FIGURES_SVG.tea;
+  } else {
+    return FIGURES_SVG.traveler;
+  }
+}
 
 /* ════════════════════════════════════════════
    State
@@ -501,7 +629,7 @@ let activeCat = '全部';
 let searchQ   = '';
 
 /* ════════════════════════════════════════════
-   CSV Parser (handles multiline quoted fields)
+   CSV Parser (精準解析多行複雜欄位)
 ════════════════════════════════════════════ */
 function parseCSV(text) {
   const rows = [];
@@ -536,7 +664,6 @@ async function init() {
     const headers = rows[0].map(h => h.trim().toLowerCase());
     console.log('📋 Headers:', headers);
 
-    /* Smart column detection */
     const idx = (...keys) => {
       for (const k of keys) {
         const i = headers.findIndex(h => h.includes(k));
@@ -569,15 +696,15 @@ async function init() {
   } catch (e) {
     document.getElementById('status').innerHTML = `
       <div class="empty-icon">⚠️</div>
-      <strong>載入失敗：${e.message}</strong><br>
-      <small style="color:var(--text-3);margin-top:8px;display:block">
-        請確認 Google Sheet 已設為「知道連結的人 → 檢視者」後重新整理
+      <strong>載入失败：${e.message}</strong><br>
+      <small style="color:var(--text-muted);margin-top:8px;display:block">
+        請確認 Google Sheet 已設為「知道連結的人 → 檢視者」並重新載入網頁
       </small>`;
   }
 }
 
 /* ════════════════════════════════════════════
-   Filter bar
+   Filter bar (篩選列)
 ════════════════════════════════════════════ */
 function buildFilters() {
   const cats = ['全部', ...new Set(allData.map(d => d.category).filter(Boolean))];
@@ -603,7 +730,7 @@ function buildFilters() {
 }
 
 /* ════════════════════════════════════════════
-   Stats
+   Stats (數據更新)
 ════════════════════════════════════════════ */
 function updateStats() {
   document.getElementById('statTotal').textContent  = allData.length;
@@ -612,7 +739,7 @@ function updateStats() {
 }
 
 /* ════════════════════════════════════════════
-   Render
+   Render (古典卡片繪製)
 ════════════════════════════════════════════ */
 function render() {
   const q = searchQ.toLowerCase();
@@ -629,14 +756,14 @@ function render() {
   const content = document.getElementById('content');
 
   if (filtered.length === 0) {
-    status.innerHTML = `<div class="empty-icon">🔍</div>找不到「${searchQ || activeCat}」的 Prompt`;
+    status.innerHTML = `<div class="empty-icon">🔍</div>世間難覓「${searchQ || activeCat}」之 Prompt 蹤跡`;
     status.style.display = 'block';
     content.innerHTML = '';
     return;
   }
   status.style.display = 'none';
 
-  /* Group */
+  /* Grouping */
   const groups = {};
   filtered.forEach(d => {
     const g = d.group || 'AI 協思';
@@ -644,7 +771,7 @@ function render() {
     groups[g].push(d);
   });
 
-  /* Theme cycling per category */
+  /* Theme assignation */
   const catTheme = {};
   let ti = 0;
   [...new Set(allData.map(d=>d.category))].forEach(c => {
@@ -652,17 +779,20 @@ function render() {
   });
 
   content.innerHTML = Object.entries(groups).map(([group, items]) => {
-    const emoji = GROUP_EMOJI[group] || '✨';
+    const emoji = GROUP_EMOJI[group] || '🍵';
     const cards = items.map((d, i) => {
       const theme = catTheme[d.category] || THEME_DEFAULT;
       const safePrompt = d.prompt.replace(/"/g, '&quot;').replace(/\n/g,'&#10;');
+      const figSvg = getFigureByCat(d.category);
+      
       return `
-        <div class="card" data-theme="${theme}" style="animation-delay:${i*0.05}s">
+        <div class="card" style="animation-delay:${i*0.05}s">
+          <div class="card-figure-bg">${figSvg}</div>
           <span class="card-tag" data-theme="${theme}">${escHTML(d.category)}</span>
           <div class="card-title">${escHTML(d.title)}</div>
           <div class="card-body">${escHTML(d.prompt).replace(/\n/g,'<br>')}</div>
-          <button class="copy-btn" data-theme="${theme}" data-prompt="${safePrompt}">
-            📋 複製 Prompt
+          <button class="copy-btn" data-prompt="${safePrompt}">
+            印 複製卷宗
           </button>
         </div>`;
     }).join('');
@@ -670,30 +800,40 @@ function render() {
     return `
       <div class="section-group">
         <div class="section-heading">
-          <span>${emoji} ${escHTML(group)}</span>
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style="margin-top:2px;">
+            <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99z"/>
+          </svg>
+          <span>${escHTML(group)}</span>
           <div class="section-line"></div>
-          <span style="font-size:.8rem;color:var(--text-3);font-weight:500">${items.length} 個</span>
+          <span style="font-size:.8rem;color:var(--text-light);font-weight:600">${items.length} 卷</span>
         </div>
         <div class="cards-grid">${cards}</div>
       </div>`;
   }).join('');
 
-  /* Copy listeners */
+  /* Copy listeners with Traditional Ink Stamp effects */
   content.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       const text = btn.dataset.prompt.replace(/&#10;/g,'\n').replace(/&quot;/g,'"');
       try {
-        await navigator.clipboard.writeText(text);
+        // 使用更相容的複製方式
+        const tempTextArea = document.createElement('textarea');
+        tempTextArea.value = text;
+        document.body.appendChild(tempTextArea);
+        tempTextArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextArea);
+
         const orig = btn.innerHTML;
-        btn.innerHTML = '✅ 已複製！';
+        btn.innerHTML = '印 已蓋硃砂印！';
         btn.classList.add('copied');
-        showToast('✅ Prompt 已複製到剪貼簿');
+        showToast('💮 卷宗已加蓋硃砂印，複製成功！');
         setTimeout(() => {
           btn.innerHTML = orig;
           btn.classList.remove('copied');
-        }, 2000);
+        }, 1500);
       } catch {
-        showToast('❌ 複製失敗，請手動選取');
+        showToast('❌ 複製未果，請手動勾選複製');
       }
     });
   });
